@@ -377,6 +377,7 @@ async function createSampleRequest(btn) {
       templateId: S.shop.templateId,
       status: 'new',
       test: true,
+      source: 'sample', // 사장님이 만든 샘플 → 서버 알림(notifyOnRequest)이 건너뛴다
       customer: { ...sample.customer },
       answers: { date: addDays(toDateStr(new Date()), 7), ...sample.answers },
       checklist: { ...(sample.checklist || {}) },

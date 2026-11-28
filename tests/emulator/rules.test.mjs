@@ -49,6 +49,9 @@ test('고객: 요청 생성 가능 / 잘못된 요청 거부', async () => {
   await assertFails(setDoc(doc(guest(), 'requests', 'n6'), newRequest({ test: 'yes' })));
   await assertSucceeds(setDoc(doc(guest(), 'requests', 'n7'), newRequest({ source: 'phone' })));
   await assertFails(setDoc(doc(guest(), 'requests', 'n8'), newRequest({ source: 'kakao' })));
+  await assertSucceeds(setDoc(doc(owner(), 'requests', 'n9'), newRequest({ source: 'sample', test: true }))); // 테스트 모드 샘플
+  await assertFails(setDoc(doc(guest(), 'requests', 'n10'), newRequest({ source: 'sample' }))); // 샘플은 테스트 표시가 있어야 함
+  await assertFails(setDoc(doc(guest(), 'requests', 'n11'), newRequest({ notify: { status: 'sent' } }))); // 알림 결과는 서버만 씀
 });
 
 test('고객: 요청·단가표 읽기 불가, 업체 공개정보 읽기 가능', async () => {

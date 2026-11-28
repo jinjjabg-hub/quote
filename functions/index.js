@@ -4,7 +4,9 @@
 // 배포: main 에 머지하면 GitHub Actions 가 자동 배포 (.github/workflows/deploy-functions.yml)
 export { areaLookup } from './lib/areaLookup.js';
 export { notifyJob } from './lib/notifyJob.js';
-//   notifyRequest  새 견적 요청 → 사장님 휴대폰 알림 (1순위: 문의를 놓치지 않기). 키 없음
+//   notifyOnRequest  새 견적 요청 문서가 생기면 → 사장님 휴대폰 알림 (1순위: 문의를 놓치지 않기). 서버 트리거, 일시 오류면 다시 실행. 키 없음
+export { notifyOnRequest } from './lib/notifyOnRequest.js';
+//   notifyRequest  같은 알림을 고객 화면이 부르는 예전 길. 1주 병행 후 제거 (중복 발송은 트랜잭션이 막음)
 export { notifyRequest } from './lib/notifyRequest.js';
 //   billingStatus  무료 견적 10건 세기 · 요금제 상태 · 해지 (설계도 12장). 키 없음
 export { billingStatus } from './lib/billingStatus.js';

@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "firebase --config ../../firebase.json emulators:exec --only firestore,storage --project demo-quote \"node --test rules.test.mjs\"",
-    "e2e": "firebase --config ../../firebase.json emulators:exec --only auth,firestore,storage --project demo-quote \"node e2e.mjs\""
+    "e2e": "firebase --config ../../firebase.json emulators:exec --only auth,firestore,storage --project demo-quote \"node e2e.mjs\"",
+    "trigger": "firebase --config ../../firebase.json emulators:exec --only functions,firestore --project demo-quote \"node trigger.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^3.0.4",

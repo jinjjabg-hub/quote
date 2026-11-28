@@ -135,7 +135,8 @@ service cloud.firestore {
           && d.templateId == get(shopPath(d.shopId)).data.templateId
           && d.status == 'new'
           && (!('test' in d) || d.test is bool)
-          && (!('source' in d) || d.source == 'phone')   // 전화 문의를 사장님이 대신 입력한 요청 (표시용)
+          // source: 'phone' 전화 문의를 사장님이 대신 입력 · 'sample' 테스트 모드 샘플 (둘 다 서버 알림을 건너뜀)
+          && (!('source' in d) || d.source == 'phone' || (d.source == 'sample' && d.get('test', false) == true))
           && (!('quoteId' in d) || d.quoteId == null)
           && d.createdAt == request.time
           && d.customer.keys().hasOnly(['name', 'phone', 'region'])
