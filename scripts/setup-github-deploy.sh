@@ -41,7 +41,7 @@ PERMS=secretmanager.secrets.get,secretmanager.secrets.getIamPolicy,secretmanager
 gcloud iam roles describe "$ROLE_ID" --project="$PROJECT" >/dev/null 2>&1 \
   || gcloud iam roles create "$ROLE_ID" --project="$PROJECT" --title="Firebase 배포: 시크릿 확인만" \
        --description="시크릿 존재·버전·IAM 조회만. 값 읽기·수정 불가" --permissions="$PERMS" --stage=GA --quiet >/dev/null
-for ROLE in roles/cloudfunctions.admin roles/run.admin roles/serviceusage.serviceUsageConsumer roles/firebase.viewer \
+for ROLE in roles/cloudfunctions.admin roles/run.admin roles/serviceusage.serviceUsageConsumer roles/firebase.viewer roles/firebasehosting.admin \
             "projects/$PROJECT/roles/$ROLE_ID"; do
   gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA" --role="$ROLE" --condition=None --quiet >/dev/null
   ok "$ROLE"
