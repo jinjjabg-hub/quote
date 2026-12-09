@@ -1,0 +1,36 @@
+# 웹 화면 자동 배포: main 에 화면 파일이 머지되면 Firebase Hosting 에 올린다.
+# 왜: 로그인 주소(authDomain)와 앱 주소를 같은 quote.bizmy.net 으로 맞추려면 Hosting 이 /__/auth/ 를 제공해야 한다. (배포.md ⑧)
+# 인증은 deploy-functions.yml 과 같은 Workload Identity.
+name: 웹 화면 배포
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['functions/**', 'docs/**', 'tests/**', 'scripts/**', 'twa/**', '*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-hosting
+  cancel-in-progress: false
+
+env:
+  PROJECT: quote-640f4
+  GCP_WIF_PROVIDER: projects/700989757565/locations/global/workloadIdentityPools/github/providers/github-quote
+  GCP_DEPLOY_SA: github-deploy@quote-640f4.iam.gserviceaccount.com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.GCP_WIF_PROVIDER }}
+          service_account: ${{ env.GCP_DEPLOY_SA }}
+      - name: Firebase Hosting 배포
+        run: npx --yes firebase-tools@13.35.1 deploy --only hosting --project "$PROJECT" --non-interactive
